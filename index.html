@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Open this 💌</title>
+
+  <style>
+    body {
+      text-align: center;
+      margin-top: 80px;
+      font-family: sans-serif;
+      background: #fff0f5;
+      overflow: hidden;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+
+    #msg {
+      margin-top: 20px;
+      font-size: 22px;
+      min-height: 60px;
+    }
+
+    .heart, .kiss {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    .name {
+      font-size: 28px;
+      color: #ff1493;
+      animation: glow 1s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px pink; }
+      to { text-shadow: 0 0 20px red; }
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Open this 💌</h2>
+
+<button onclick="startLove()">Click karo 😌</button>
+
+<div id="msg"></div>
+
+<script>
+
+function typeText(text, i = 0) {
+  if (i < text.length) {
+    document.getElementById("msg").innerHTML += text.charAt(i);
+    setTimeout(() => typeText(text, i + 1), 50);
+  }
+}
+
+function startLove() {
+
+  // 💌 Clear pehle
+  document.getElementById("msg").innerHTML = "";
+
+  // 😍 NAME (change kar lena)
+  let name = "<br><span class='name'>Muneeb 💖</span><br><br>";
+
+  let message = "Happy Birthday khoty 😤💖\n\nI love you so much 🥺💫";
+
+  typeText(name + message);
+
+  // 🎵 SONG
+  let iframe = document.createElement("iframe");
+  iframe.src = "https://www.youtube.com/embed/iTjdfI4It-Y?autoplay=1&loop=1&playlist=iTjdfI4It-Y";
+  iframe.width = "0";
+  iframe.height = "0";
+  document.body.appendChild(iframe);
+
+  // 💖 Hearts
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+
+  // 💋 Kiss emojis
+  setInterval(() => {
+    let kiss = document.createElement("div");
+    kiss.innerHTML = "💋";
+    kiss.className = "kiss";
+    kiss.style.left = Math.random() * 100 + "vw";
+    kiss.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(kiss);
+
+    setTimeout(() => kiss.remove(), 5000);
+  }, 600);
+}
+
+</script>
+
+</body>
+</html>
